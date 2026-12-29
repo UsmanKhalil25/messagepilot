@@ -5,7 +5,6 @@ import { createEntityId, type EntityModel } from "@/lib/entity-ids";
 
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 
-/** Columns shared by every table: prefixed ID plus created/updated timestamps. */
 export function persisted(model: EntityModel) {
   return {
     id: text()

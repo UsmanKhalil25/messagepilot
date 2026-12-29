@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -23,6 +24,8 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { toast } from "@/components/ui/toast";
+import { authClient } from "@/lib/auth-client";
 
 const signUpSchema = z
   .object({
@@ -30,8 +33,12 @@ const signUpSchema = z
     email: z.email("Enter a valid email address"),
     password: z
       .string()
+      .min(1, "Enter a password")
       .min(8, "Use at least 8 characters")
-      .max(128, "Use 128 characters or fewer"),
+      .max(128, "Use 128 characters or fewer")
+      .regex(/[a-z]/, "Add a lowercase letter")
+      .regex(/[A-Z]/, "Add an uppercase letter")
+      .regex(/[0-9]/, "Add a number"),
     confirmPassword: z.string().min(1, "Enter your password again"),
   })
   .refine((values) => values.password === values.confirmPassword, {
@@ -42,14 +49,25 @@ const signUpSchema = z
 type SignUpValues = z.infer<typeof signUpSchema>;
 
 export function SignUpForm() {
+  const router = useRouter();
   const form = useForm<SignUpValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
   });
 
-  // TODO: call authClient. The password is left out of the log on purpose.
-  function onSubmit({ name, email }: SignUpValues) {
-    console.log("sign up", { name, email });
+  const { isSubmitting } = form.formState;
+
+  async function onSubmit({ name, email, password }: SignUpValues) {
+    const { error } = await authClient.signUp
+      .email({ name, email, password })
+      .catch(() => ({ error: { message: "Couldn't reach the server. Try again." } }));
+    if (error) {
+      toast.add({ type: "error", title: error.message ?? "Something went wrong. Try again." });
+      return;
+    }
+
+    router.push("/dashboard");
+    router.refresh();
   }
 
   return (
@@ -101,6 +119,7 @@ export function SignUpForm() {
             <Controller
               name="password"
               control={form.control}
+              rules={{ deps: ["confirmPassword"] }}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={field.name}>Password</FieldLabel>
@@ -110,7 +129,13 @@ export function SignUpForm() {
                     autoComplete="new-password"
                     aria-invalid={fieldState.invalid}
                   />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid ? (
+                    <FieldError errors={[fieldState.error]} />
+                  ) : (
+                    <FieldDescription>
+                      At least 8 characters, with uppercase, lowercase and a number.
+                    </FieldDescription>
+                  )}
                 </Field>
               )}
             />
@@ -134,8 +159,8 @@ export function SignUpForm() {
         </form>
       </CardContent>
       <CardFooter className="flex-col gap-4">
-        <Button type="submit" form="sign-up-form" className="w-full">
-          Create account
+        <Button type="submit" form="sign-up-form" className="w-full" disabled={isSubmitting}>
+          {isSubmitting ? "Creating account…" : "Create account"}
         </Button>
         <FieldDescription className="text-center">
           Already have an account? <Link href="/sign-in">Sign in</Link>

@@ -1,6 +1,11 @@
-import { ModeToggle } from "@/components/mode-toggle";
+import { redirect } from "next/navigation";
 
-export default function AuthLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+import { ModeToggle } from "@/components/mode-toggle";
+import { getSession } from "@/lib/session";
+
+export default async function AuthLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  if (await getSession()) redirect("/dashboard");
+
   return (
     <main className="relative flex min-h-svh items-center justify-center px-6 py-20">
       <div className="absolute top-4 right-4">

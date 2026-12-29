@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -23,6 +24,8 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { toast } from "@/components/ui/toast";
+import { authClient } from "@/lib/auth-client";
 
 const signInSchema = z.object({
   email: z.email("Enter a valid email address"),
@@ -32,14 +35,25 @@ const signInSchema = z.object({
 type SignInValues = z.infer<typeof signInSchema>;
 
 export function SignInForm() {
+  const router = useRouter();
   const form = useForm<SignInValues>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: "", password: "" },
   });
 
-  // TODO: call authClient. The password is left out of the log on purpose.
-  function onSubmit({ email }: SignInValues) {
-    console.log("sign in", { email });
+  const { isSubmitting } = form.formState;
+
+  async function onSubmit(values: SignInValues) {
+    const { error } = await authClient.signIn
+      .email(values)
+      .catch(() => ({ error: { message: "Couldn't reach the server. Try again." } }));
+    if (error) {
+      toast.add({ type: "error", title: error.message ?? "Something went wrong. Try again." });
+      return;
+    }
+
+    router.push("/dashboard");
+    router.refresh();
   }
 
   return (
@@ -91,8 +105,8 @@ export function SignInForm() {
         </form>
       </CardContent>
       <CardFooter className="flex-col gap-4">
-        <Button type="submit" form="sign-in-form" className="w-full">
-          Sign in
+        <Button type="submit" form="sign-in-form" className="w-full" disabled={isSubmitting}>
+          {isSubmitting ? "Signing in…" : "Sign in"}
         </Button>
         <FieldDescription className="text-center">
           Don&apos;t have an account? <Link href="/sign-up">Sign up</Link>
