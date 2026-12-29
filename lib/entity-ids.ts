@@ -1,0 +1,14 @@
+const ENTITY_ID_PREFIXES = {
+  account: "acc",
+  session: "ses",
+  user: "usr",
+  verification: "ver",
+} as const;
+
+export type EntityModel = keyof typeof ENTITY_ID_PREFIXES;
+
+export function createEntityId(model: string): string {
+  const prefix = ENTITY_ID_PREFIXES[model as EntityModel] ?? "id";
+
+  return `${prefix}_${crypto.randomUUID()}`;
+}

@@ -5,9 +5,12 @@
   "packageManager": "pnpm@12.3.4",
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@better-auth/drizzle-adapter": "^1.7.32",
     "@vinext/cloudflare": "^1.5.1",
+    "better-auth": "^1.7.32",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.96.0",
     "react": "latest",
     "react-dom": "latest",
@@ -25,6 +28,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "@vitejs/plugin-rsc": "^0.5.41",
     "cf": "^1.4.0",
+    "drizzle-kit": "^0.31.11",
     "tailwindcss": "latest",
     "typescript": "latest",
     "vite": "^8.4.6"
@@ -34,6 +38,10 @@
     "dev": "vite dev",
     "build": "vite build",
     "start": "vite preview",
-    "deploy": "vinext-cloudflare deploy"
+    "deploy": "vinext-cloudflare deploy",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "cf d1 migrations apply 692433b4-38eb-47c6-8bab-5ac9dd95525a --dir db/migrations --local",
+    "db:migrate:remote": "cf d1 migrations apply 692433b4-38eb-47c6-8bab-5ac9dd95525a --dir db/migrations",
+    "cf:types": "cf workers types"
   }
 }
