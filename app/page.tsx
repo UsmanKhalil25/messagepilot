@@ -1,6 +1,6 @@
 import { CircleAlertIcon, InfoIcon, PlusIcon, SendIcon, Trash2Icon } from "lucide-react";
 
-import { ThemeToggle } from "@/components/theme-toggle";
+import { ModeToggle } from "@/components/mode-toggle";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -55,7 +55,7 @@ export default function Home() {
           <h1 className="font-heading text-2xl font-semibold tracking-tight">messagepilot</h1>
           <p className="text-muted-foreground">shadcn/ui components in your preset theme.</p>
         </div>
-        <ThemeToggle />
+        <ModeToggle />
       </header>
 
       <div className="grid items-start gap-6 md:grid-cols-2">
