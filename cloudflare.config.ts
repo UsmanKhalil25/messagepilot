@@ -5,6 +5,7 @@ export default defineConfig({
     name: "messagepilot",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-29",
+    observability: { logs: { enabled: true } },
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
