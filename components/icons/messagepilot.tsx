@@ -1,5 +1,8 @@
 import { createLucideIcon, type LucideProps } from "lucide-react";
 
+const eye =
+  "origin-center [transform-box:fill-box] motion-safe:group-hover/logo:animate-blink";
+
 const OpenLine = createLucideIcon("messagepilot", [
   [
     "path",
@@ -8,8 +11,8 @@ const OpenLine = createLucideIcon("messagepilot", [
       key: "bubble",
     },
   ],
-  ["path", { d: "M9.2 11.35v1.3", key: "left-eye" }],
-  ["path", { d: "M15.2 11.35v1.3", key: "right-eye" }],
+  ["path", { d: "M9.2 11.35v1.3", className: eye, key: "left-eye" }],
+  ["path", { d: "M15.2 11.35v1.3", className: eye, key: "right-eye" }],
 ]);
 
 export function MessagepilotIcon({ strokeWidth = 3, ...props }: LucideProps) {

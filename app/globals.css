@@ -84,6 +84,20 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@theme {
+  --animate-blink: blink 700ms ease-in-out;
+
+  @keyframes blink {
+    0%, 25%, 45%, 70%, 100% {
+      transform: scaleY(1);
+    }
+
+    12%, 57% {
+      transform: scaleY(0.1);
+    }
+  }
+}
+
 .dark {
   color-scheme: dark;
   --background: oklch(0.145 0 0);
