@@ -12,7 +12,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -22,10 +21,13 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
+  FieldSeparator,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
+
+import { GoogleButton } from "../components/google-button";
 
 const signInSchema = z.object({
   email: z.email("Enter a valid email address"),
@@ -57,16 +59,22 @@ export function SignInForm() {
   }
 
   return (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>
+    <Card>
+      <CardHeader className="text-center">
+        <CardTitle className="text-xl">
           <h1>Welcome back</h1>
         </CardTitle>
-        <CardDescription>Enter your email and password to sign in.</CardDescription>
+        <CardDescription>Sign in with Google or your email</CardDescription>
       </CardHeader>
       <CardContent>
-        <form id="sign-in-form" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+        <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
           <FieldGroup>
+            <Field>
+              <GoogleButton />
+            </Field>
+            <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
+              Or continue with
+            </FieldSeparator>
             <Controller
               name="email"
               control={form.control}
@@ -101,17 +109,17 @@ export function SignInForm() {
                 </Field>
               )}
             />
+            <Field>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Signing in…" : "Sign in"}
+              </Button>
+              <FieldDescription className="text-center">
+                Don&apos;t have an account? <Link href="/sign-up">Sign up</Link>
+              </FieldDescription>
+            </Field>
           </FieldGroup>
         </form>
       </CardContent>
-      <CardFooter className="flex-col gap-4">
-        <Button type="submit" form="sign-in-form" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? "Signing in…" : "Sign in"}
-        </Button>
-        <FieldDescription className="text-center">
-          Don&apos;t have an account? <Link href="/sign-up">Sign up</Link>
-        </FieldDescription>
-      </CardFooter>
     </Card>
   );
 }

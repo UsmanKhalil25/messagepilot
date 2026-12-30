@@ -22,8 +22,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           enableSystem
           disableTransitionOnChange
         >
-          {children}
           <Toaster />
+          {children}
         </ThemeProvider>
       </body>
     </html>

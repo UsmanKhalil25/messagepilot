@@ -12,6 +12,13 @@ export const auth = betterAuth({
   secret: env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, { provider: "sqlite", schema, usePlural: true }),
   emailAndPassword: { enabled: true },
+  socialProviders: {
+    google: {
+      clientId: env.GOOGLE_CLIENT_ID,
+      clientSecret: env.GOOGLE_CLIENT_SECRET,
+    },
+  },
+  onAPIError: { errorURL: "/sign-in" },
   session: {
     cookieCache: { enabled: true, maxAge: 300 },
   },
