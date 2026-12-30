@@ -1,7 +1,6 @@
-import { SendIcon } from "lucide-react";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { Logo } from "@/components/logo";
 import { ModeToggle } from "@/components/mode-toggle";
 import { getSession } from "@/lib/session";
 
@@ -14,12 +13,7 @@ export default async function AuthLayout({ children }: Readonly<{ children: Reac
         <ModeToggle />
       </div>
       <div className="flex w-full max-w-sm flex-col gap-6">
-        <Link href="/" className="flex items-center gap-2 self-center font-medium">
-          <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <SendIcon className="size-4" />
-          </div>
-          messagepilot
-        </Link>
+        <Logo className="self-center" />
         {children}
       </div>
     </main>

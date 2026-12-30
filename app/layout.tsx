@@ -9,7 +9,7 @@ const ibmPlexSans = IBM_Plex_Sans({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: "messagepilot",
-  description: "shadcn/ui component preview",
+  description: "Sign in or create an account to use messagepilot.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
